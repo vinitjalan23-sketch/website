@@ -43,17 +43,13 @@ const Register = () => {
             enqueueSnackbar("Password Doesn't Match", { variant: "error" });
             return;
         }
-        if (!avatar) {
-            enqueueSnackbar("Select Avatar", { variant: "error" });
-            return;
-        }
 
         const formData = new FormData();
         formData.set("name", name);
         formData.set("email", email);
         formData.set("gender", gender);
         formData.set("password", password);
-        formData.set("avatar", avatar);
+        if (avatar) formData.set("avatar", avatar);
 
         dispatch(registerUser(formData));
     }

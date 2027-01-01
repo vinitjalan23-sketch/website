@@ -9,24 +9,20 @@ const cloudinary = require('cloudinary');
 // Register User
 exports.registerUser = asyncErrorHandler(async (req, res, next) => {
 
-    const myCloud = await cloudinary.v2.uploader.upload(req.body.avatar, {
-        folder: "avatars",
-        width: 150,
-        crop: "scale",
-    });
-
     const { name, email, gender, password } = req.body;
 
-    const user = await User.create({
-        name, 
-        email,
-        gender,
-        password,
-        avatar: {
-            public_id: myCloud.public_id,
-            url: myCloud.secure_url,
-        },
-    });
+    // Photo is optional: upload only when one is sent and Cloudinary is set up
+    let avatar;
+    if (req.body.avatar && process.env.CLOUDINARY_NAME) {
+        const myCloud = await cloudinary.v2.uploader.upload(req.body.avatar, {
+            folder: "avatars",
+            width: 150,
+            crop: "scale",
+        });
+        avatar = { public_id: myCloud.public_id, url: myCloud.secure_url };
+    }
+
+    const user = await User.create({ name, email, gender, password, avatar });
 
     sendToken(user, 201, res);
 });
@@ -166,12 +162,12 @@ exports.updateProfile = asyncErrorHandler(async (req, res, next) => {
         email: req.body.email,
     }
 
-    if(req.body.avatar !== "") {
+    if(req.body.avatar && process.env.CLOUDINARY_NAME) {
         const user = await User.findById(req.user.id);
 
-        const imageId = user.avatar.public_id;
+        const imageId = user.avatar && user.avatar.public_id;
 
-        await cloudinary.v2.uploader.destroy(imageId);
+        if (imageId) await cloudinary.v2.uploader.destroy(imageId);
 
         const myCloud = await cloudinary.v2.uploader.upload(req.body.avatar, {
             folder: "avatars",
