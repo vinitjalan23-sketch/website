@@ -8,15 +8,19 @@ const brands = [...new Set(mobiles.map((m) => m.b))].sort((a, b) => a.localeComp
 
 const ranges = { All: [0, Infinity], '₹5,000 tak': [0, 5000], '₹5,001 - 10,000': [5001, 10000], '₹10,001 - 20,000': [10001, 20000], '₹20,001 - 40,000': [20001, 40000], '₹40,000 se upar': [40001, Infinity] };
 
-const Card = ({ m, picked, onPick }) => {
+const saved = () => { try { return JSON.parse(localStorage.getItem('vm-wishlist')) || []; } catch (e) { return []; } };
+
+const Card = ({ m, picked, onPick, liked, onLike, row }) => {
   const [i, setI] = useState(0);
   const [color, price] = m.v[i] || m.v[0];
   return (
-    <div className="bg-white border rounded-lg p-3 flex flex-col hover:shadow-lg transition">
-      <div className="bg-gray-50 rounded flex justify-center py-3 relative">
+    <div className={`bg-white border rounded-lg p-3 flex hover:shadow-lg transition ${row ? 'flex-row gap-4 items-center' : 'flex-col'}`}>
+      <div className={`bg-gray-50 rounded flex justify-center py-3 relative ${row ? 'w-32 shrink-0' : ''}`}>
+        <button onClick={() => onLike(idOf(m))} aria-label="Wishlist" aria-pressed={liked} className={`absolute top-1 right-2 text-xl ${liked ? 'text-red-500' : 'text-gray-400'}`}>{liked ? '♥' : '♡'}</button>
         <Link to={`/mobile/${idOf(m)}`}><Photo m={m} color={color} className="h-36" /></Link>
         {m.r === 1 && <span className="absolute top-2 left-2 text-xs bg-yellow-200 px-2 rounded">Refurbished</span>}
       </div>
+      <div className="flex flex-col flex-1">
       <span className="text-xs text-gray-500 mt-2">{m.b}</span>
       <h3 className="text-sm font-medium leading-snug"><Link to={`/mobile/${idOf(m)}`}>{m.n}</Link></h3>
       <div className="flex flex-wrap gap-1 mt-2">
@@ -28,6 +32,7 @@ const Card = ({ m, picked, onPick }) => {
       <label className="text-xs text-gray-600 flex items-center gap-1 mt-1">
         <input type="checkbox" checked={picked} onChange={() => onPick(idOf(m))} /> Compare
       </label>
+      </div>
     </div>
   );
 };
@@ -38,7 +43,15 @@ const Catalog = () => {
   const [type, setType] = useState('All');
   const [brand, setBrand] = useState('All');
   const [sort, setSort] = useState('popular');
+  const [per, setPer] = useState(24);
   const [limit, setLimit] = useState(24);
+  const [row, setRow] = useState(false);
+  const [min, setMin] = useState('');
+  const [max, setMax] = useState('');
+  const [likes, setLikes] = useState(saved);
+  const [onlyLikes, setOnlyLikes] = useState(false);
+  const like = (id) => setLikes((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
+  useEffect(() => { try { localStorage.setItem('vm-wishlist', JSON.stringify(likes)); } catch (e) { /* private mode */ } }, [likes]);
   const [range, setRange] = useState('All');
   const [picks, setPicks] = useState([]);
   const pick = (id) => setPicks((p) => (p.includes(id) ? p.filter((x) => x !== id) : p.length < 3 ? [...p, id] : p));
@@ -48,19 +61,21 @@ const Catalog = () => {
   const wanted = params.get('brand');
   useEffect(() => { setBrand(brands.includes(wanted) ? wanted : 'All'); }, [wanted]);
   useEffect(() => { setType(types.includes(category) ? category : 'All'); }, [category]);
-  useEffect(() => { setLimit(24); }, [type, brand, sort, keyword, range]);
+  useEffect(() => { setLimit(per); }, [per, type, brand, sort, keyword, range, min, max, onlyLikes]);
 
   const list = useMemo(() => {
     const words = (keyword || '').toLowerCase().split(/\s+/).filter(Boolean);
     const out = mobiles.filter((m) =>
       (type === 'All' || (type === 'Refurbished' ? m.r === 1 : type === 'Keypad Phones' ? m.k === 1 : m.k === 0 && m.r === 0)) &&
       (brand === 'All' || m.b === brand) &&
+      (!onlyLikes || likes.includes(idOf(m))) &&
+      (!min || lowest(m) >= Number(min)) && (!max || lowest(m) <= Number(max)) &&
       lowest(m) >= ranges[range][0] && lowest(m) <= ranges[range][1] &&
       words.every((w) => `${m.b} ${m.n} ${m.v.map((v) => v[0]).join(' ')}`.toLowerCase().includes(w)));
     if (sort === 'low') out.sort((a, b) => lowest(a) - lowest(b));
     if (sort === 'high') out.sort((a, b) => lowest(b) - lowest(a));
     return out;
-  }, [keyword, type, brand, sort, range]);
+  }, [keyword, type, brand, sort, range, min, max, onlyLikes, likes]);
 
   return (
     <section className="w-full max-w-7xl mx-auto px-2 py-4">
@@ -84,6 +99,18 @@ const Catalog = () => {
           <button key={t} onClick={() => setType(t)} className={`text-sm border rounded-full px-3 py-1 ${t === type ? 'bg-primary-blue text-white' : 'bg-white'}`}>{t}</button>
         ))}
       </div>
+      <div className="flex flex-wrap items-center gap-2 mb-3 text-sm">
+        <input type="number" min="0" value={min} onChange={(e) => setMin(e.target.value)} placeholder="Min ₹" aria-label="Min price" className="border rounded px-2 py-1 w-24" />
+        <input type="number" min="0" value={max} onChange={(e) => setMax(e.target.value)} placeholder="Max ₹" aria-label="Max price" className="border rounded px-2 py-1 w-24" />
+        <button onClick={() => setOnlyLikes(!onlyLikes)} className={`border rounded px-3 py-1 ${onlyLikes ? 'bg-primary-blue text-white' : 'bg-white'}`}>♥ Wishlist ({likes.length})</button>
+        <span className="ml-auto flex gap-1">
+          <button onClick={() => setRow(false)} className={`border rounded px-3 py-1 ${!row ? 'bg-primary-blue text-white' : 'bg-white'}`}>Grid</button>
+          <button onClick={() => setRow(true)} className={`border rounded px-3 py-1 ${row ? 'bg-primary-blue text-white' : 'bg-white'}`}>List</button>
+          <select aria-label="Kitne dikhen" value={per} onChange={(e) => setPer(Number(e.target.value))} className="border rounded px-2 py-1 bg-white">
+            {[24, 48, 96].map((n) => <option key={n} value={n}>{n} dikhayein</option>)}
+          </select>
+        </span>
+      </div>
       {compared.length > 0 && (
         <div className="bg-white border rounded-lg p-3 mb-3 overflow-x-auto">
           <div className="flex justify-between mb-2"><b className="text-sm">Compare ({compared.length}/3)</b><button onClick={() => setPicks([])} className="text-xs text-primary-blue">Hatayein</button></div>
@@ -98,11 +125,11 @@ const Catalog = () => {
         </div>
       )}
       {list.length === 0 && <p className="py-10 text-center text-gray-500">Koi mobile nahi mila.</p>}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2">
-        {list.slice(0, limit).map((m) => <Card key={`${m.b}-${m.n}-${m.k}-${m.r}`} m={m} picked={picks.includes(idOf(m))} onPick={pick} />)}
+      <div className={row ? 'flex flex-col gap-2' : 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2'}>
+        {list.slice(0, limit).map((m) => <Card key={`${m.b}-${m.n}-${m.k}-${m.r}`} m={m} picked={picks.includes(idOf(m))} onPick={pick} liked={likes.includes(idOf(m))} onLike={like} row={row} />)}
       </div>
       {limit < list.length && (
-        <button onClick={() => setLimit(limit + 24)} className="block mx-auto mt-4 bg-primary-blue text-white px-6 py-2 rounded-sm">Aur dekhen</button>
+        <button onClick={() => setLimit(limit + per)} className="block mx-auto mt-4 bg-primary-blue text-white px-6 py-2 rounded-sm">Aur dekhen</button>
       )}
       <p className="text-xs text-gray-500 mt-4 text-center">Kuch tasveerein sirf illustration hain. Price aur stock badal sakte hain, kharidne se pehle dukaan par confirm karein.</p>
     </section>
