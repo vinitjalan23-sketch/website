@@ -4,6 +4,12 @@ const cookieParser = require('cookie-parser');
 const fileUpload = require('express-fileupload');
 const errorMiddleware = require('./middlewares/error');
 
+// Vercel's MongoDB integration sets only MONGODB_URI. Without an explicit
+// JWT_SECRET, derive a private signing key from that server-only connection string.
+const dbUri = process.env.MONGO_URI || process.env.MONGODB_URI;
+if (!process.env.JWT_SECRET && dbUri) {
+    process.env.JWT_SECRET = require('crypto').createHmac('sha256', dbUri).update('jwt').digest('hex');
+}
 const app = express();
 
 // config
