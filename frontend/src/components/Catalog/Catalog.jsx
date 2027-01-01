@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import mobiles from '../../data/mobiles.json';
+import photos from '../../data/photos.json';
 import PhoneArt from './PhoneArt';
+
+const photoOf = (m) => photos[`${m.b} ${m.n}`.toLowerCase().replace(/[^a-z0-9+]/g, '')];
 
 const rupees = (n) => `₹${n.toLocaleString('en-IN')}`;
 const types = ['All', 'Smartphones', 'Keypad Phones', 'Refurbished'];
@@ -14,7 +17,9 @@ const Card = ({ m }) => {
   return (
     <div className="bg-white border rounded-lg p-3 flex flex-col hover:shadow-lg transition">
       <div className="bg-gray-50 rounded flex justify-center py-3 relative">
-        <PhoneArt color={color} keypad={m.k === 1} className="h-36" />
+        {photoOf(m)
+          ? <img src={`/phones/${encodeURIComponent(photoOf(m))}`} alt={`${m.b} ${m.n}`} loading="lazy" className="h-36 object-contain" />
+          : <PhoneArt color={color} keypad={m.k === 1} className="h-36" />}
         {m.r === 1 && <span className="absolute top-2 left-2 text-xs bg-yellow-200 px-2 rounded">Refurbished</span>}
       </div>
       <span className="text-xs text-gray-500 mt-2">{m.b}</span>
@@ -78,7 +83,7 @@ const Catalog = () => {
       {limit < list.length && (
         <button onClick={() => setLimit(limit + 24)} className="block mx-auto mt-4 bg-primary-blue text-white px-6 py-2 rounded-sm">Aur dekhen</button>
       )}
-      <p className="text-xs text-gray-500 mt-4 text-center">Tasveerein sirf illustration hain. Price aur stock badal sakte hain, kharidne se pehle dukaan par confirm karein.</p>
+      <p className="text-xs text-gray-500 mt-4 text-center">Kuch tasveerein sirf illustration hain. Price aur stock badal sakte hain, kharidne se pehle dukaan par confirm karein.</p>
     </section>
   );
 };
