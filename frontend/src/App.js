@@ -17,7 +17,7 @@ import Home from './components/Home/Home';
 import ProductDetails from './components/ProductDetails/ProductDetails';
 import Catalog from './components/Catalog/Catalog';
 import MobilePage from './components/Catalog/MobilePage';
-import Cart from './components/Cart/Cart';
+import CartPage from './components/Catalog/CartPage';
 import Shipping from './components/Cart/Shipping';
 import OrderConfirm from './components/Cart/OrderConfirm';
 import Payment from './components/Cart/Payment';
@@ -92,7 +92,7 @@ function App() {
         <Route path="/products" element={<main className="pt-16"><Catalog /></main>} />
         <Route path="/products/:keyword" element={<main className="pt-16"><Catalog /></main>} />
 
-        <Route path="/cart" element={<Cart />} />
+        <Route path="/cart" element={<CartPage />} />
 
         {/* order process */}
         <Route path="/shipping" element={

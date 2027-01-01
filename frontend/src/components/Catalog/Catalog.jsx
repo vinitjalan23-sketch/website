@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import mobiles, { idOf, typeOf, rupees, lowest } from './data';
 import Photo from './Photo';
+import CartButton from './CartButton';
 
 const types = ['All', 'Smartphones', 'Keypad Phones', 'Refurbished'];
 const brands = [...new Set(mobiles.map((m) => m.b))].sort((a, b) => a.localeCompare(b));
@@ -29,6 +30,7 @@ const Card = ({ m, picked, onPick, liked, onLike, row }) => {
         ))}
       </div>
       <span className="text-lg font-bold mt-auto pt-2">{rupees(price)}</span>
+      <CartButton id={idOf(m)} color={color} className="text-sm py-1.5 mt-2" />
       <label className="text-xs text-gray-600 flex items-center gap-1 mt-1">
         <input type="checkbox" checked={picked} onChange={() => onPick(idOf(m))} /> Compare
       </label>

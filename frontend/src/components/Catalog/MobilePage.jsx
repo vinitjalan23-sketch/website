@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { byId, idOf, typeOf, rupees, lowest, photosOf, photoUrl, storageOf, variantsOf, SHOP_WHATSAPP } from './data';
 import Photo from './Photo';
+import CartButton from './CartButton';
 
 const MobilePage = () => {
   const { id } = useParams();
@@ -53,6 +54,7 @@ const MobilePage = () => {
               </div>
             </div>
           )}
+          <CartButton id={idOf(m)} color={color} className="px-6 py-3" />
           {SHOP_WHATSAPP && <a href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className="bg-primary-blue text-white text-center rounded-sm px-6 py-3">Order on WhatsApp</a>}
           <p className="text-xs text-gray-500">Prices and stock may change; please confirm at the store before buying.</p>
           <Link to="/products" className="text-sm text-primary-blue">← All mobiles</Link>
