@@ -1,7 +1,15 @@
 import Searchbar from './Searchbar';
+import PrimaryDropDownMenu from './PrimaryDropDownMenu';
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import ExpandLessIcon from '@mui/icons-material/ExpandLess';
+import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 
 const Header = () => {
+
+  const { isAuthenticated, user } = useSelector((state) => state.user);
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="bg-primary-blue fixed top-0 py-2.5 w-full z-10">
@@ -17,7 +25,18 @@ const Header = () => {
         </div>
         {/* <!-- logo & search container --> */}
 
-        <Link to="/products" className="ml-2 text-white font-medium whitespace-nowrap">Sabhi Mobiles</Link>
+        <div className="flex items-center gap-2 sm:gap-6 ml-2 relative">
+          <Link to="/products" className="text-white font-medium whitespace-nowrap">Sabhi Mobiles</Link>
+          {isAuthenticated ? (
+            <button type="button" className="flex items-center gap-1 text-white font-medium" onClick={() => setOpen(!open)}>
+              {user.name && user.name.split(" ", 1)}
+              {open ? <ExpandLessIcon sx={{ fontSize: "16px" }} /> : <ExpandMoreIcon sx={{ fontSize: "16px" }} />}
+            </button>
+          ) : (
+            <Link to="/login" className="px-3 sm:px-6 py-0.5 text-primary-blue bg-white font-medium rounded-sm">Login</Link>
+          )}
+          {open && isAuthenticated && <PrimaryDropDownMenu setTogglePrimaryDropDown={setOpen} user={user} />}
+        </div>
 
       </div>
       {/* <!-- navbar container --> */}
