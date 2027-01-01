@@ -24,13 +24,11 @@ const Home = () => {
 
   return (
     <>
-      <MetaData title="Vinit Mobile" />
+      <MetaData title="Vinit Mobile | Mobile Shop" />
       <Categories />
-      <main className="flex flex-col gap-3 px-2 mt-16 sm:mt-2">
+      <main className="flex flex-col gap-3 px-2">
         <Banner />
-        {!loading && <ProductSlider title={"Suggested for You"} tagline={"Based on Your Activity"} />}
-        {!loading && <ProductSlider title={"You May Also Like..."} tagline={"Based on Your Interest"} />}
-        {!loading && <ProductSlider title={"Don't Miss These!"} tagline={"Inspired by your order"} />}
+        {!loading && <ProductSlider title={"Hamare Mobiles"} tagline={"Smartphones aur accessories"} />}
       </main>
     </>
   );
