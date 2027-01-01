@@ -9,11 +9,11 @@ const MobilePage = () => {
   const [i, setI] = useState(0);
   useEffect(() => { setI(0); window.scrollTo(0, 0); }, [id]);
 
-  if (!m) return <main className="pt-24 text-center">Ye mobile nahi mila. <Link to="/products" className="text-primary-blue">Sabhi mobiles dekhen</Link></main>;
+  if (!m) return <main className="pt-24 text-center">Mobile not found. <Link to="/products" className="text-primary-blue">View all mobiles</Link></main>;
   const [color, price] = m.v[i] || m.v[0];
   const gallery = photosOf(m, color);
   const variants = variantsOf(m);
-  const text = `Namaste, mujhe ${m.b} ${m.n} (${color}) ${rupees(price)} ke baare me jaankari chahiye.`;
+  const text = `Hello, I would like to know more about ${m.b} ${m.n} (${color}) priced at ${rupees(price)}.`;
 
   return (
     <main className="pt-16">
@@ -53,9 +53,9 @@ const MobilePage = () => {
               </div>
             </div>
           )}
-          {SHOP_WHATSAPP && <a href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className="bg-primary-blue text-white text-center rounded-sm px-6 py-3">WhatsApp par order karein</a>}
-          <p className="text-xs text-gray-500">Price aur stock badal sakte hain, kharidne se pehle dukaan par confirm karein.</p>
-          <Link to="/products" className="text-sm text-primary-blue">← Sabhi mobiles</Link>
+          {SHOP_WHATSAPP && <a href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className="bg-primary-blue text-white text-center rounded-sm px-6 py-3">Order on WhatsApp</a>}
+          <p className="text-xs text-gray-500">Prices and stock may change; please confirm at the store before buying.</p>
+          <Link to="/products" className="text-sm text-primary-blue">← All mobiles</Link>
         </div>
       </div>
     </main>

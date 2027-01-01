@@ -26,7 +26,7 @@ const Header = () => {
         {/* <!-- logo & search container --> */}
 
         <div className="flex items-center gap-2 sm:gap-6 ml-2 relative">
-          <Link to="/products" className="hidden sm:block text-white font-medium whitespace-nowrap">Sabhi Mobiles</Link>
+          <Link to="/products" className="hidden sm:block text-white font-medium whitespace-nowrap">All Mobiles</Link>
           {isAuthenticated ? (
             <button type="button" className="flex items-center gap-1 text-white font-medium" onClick={() => setOpen(!open)}>
               {user.name && user.name.split(" ", 1)}

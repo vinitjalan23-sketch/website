@@ -8,7 +8,7 @@ const colours = ['#0f766e', '#4f46e5', '#e11d48', '#d97706', '#0284c7', '#059669
 
 const BrandStrip = () => (
   <section className="bg-white border rounded-lg mx-2 p-3">
-    <h2 className="font-medium mb-2">Brand chunein</h2>
+    <h2 className="font-medium mb-2">Shop by brand</h2>
     <div className="flex gap-2 overflow-x-auto pb-1">
       {top.map((b, i) => (
         <Link key={b} to={`/products?brand=${encodeURIComponent(b)}`} className="shrink-0 w-20 flex flex-col items-center gap-1 text-xs font-medium">

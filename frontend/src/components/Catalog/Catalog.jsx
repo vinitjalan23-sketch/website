@@ -6,7 +6,7 @@ import Photo from './Photo';
 const types = ['All', 'Smartphones', 'Keypad Phones', 'Refurbished'];
 const brands = [...new Set(mobiles.map((m) => m.b))].sort((a, b) => a.localeCompare(b));
 
-const ranges = { All: [0, Infinity], '₹5,000 tak': [0, 5000], '₹5,001 - 10,000': [5001, 10000], '₹10,001 - 20,000': [10001, 20000], '₹20,001 - 40,000': [20001, 40000], '₹40,000 se upar': [40001, Infinity] };
+const ranges = { All: [0, Infinity], 'Up to ₹5,000': [0, 5000], '₹5,001 - 10,000': [5001, 10000], '₹10,001 - 20,000': [10001, 20000], '₹20,001 - 40,000': [20001, 40000], 'Above ₹40,000': [40001, Infinity] };
 
 const saved = () => { try { return JSON.parse(localStorage.getItem('vm-wishlist')) || []; } catch (e) { return []; } };
 
@@ -81,18 +81,18 @@ const Catalog = () => {
   return (
     <section className="w-full max-w-7xl mx-auto px-2 py-4">
       <div className="flex flex-wrap items-center gap-2 mb-3">
-        <h2 className="text-xl font-medium mr-auto">Hamare Mobiles <span className="text-sm text-gray-500">({list.length} models)</span></h2>
+        <h2 className="text-xl font-medium mr-auto">Our Mobiles <span className="text-sm text-gray-500">({list.length} models)</span></h2>
         <select aria-label="Brand" value={brand} onChange={(e) => setBrand(e.target.value)} className="border rounded px-2 py-1 text-sm bg-white">
-          <option value="All">Sabhi brands</option>
+          <option value="All">All brands</option>
           {brands.map((b) => <option key={b}>{b}</option>)}
         </select>
         <select aria-label="Price" value={range} onChange={(e) => setRange(e.target.value)} className="border rounded px-2 py-1 text-sm bg-white">
-          {Object.keys(ranges).map((r) => <option key={r} value={r}>{r === 'All' ? 'Har price' : r}</option>)}
+          {Object.keys(ranges).map((r) => <option key={r} value={r}>{r === 'All' ? 'All prices' : r}</option>)}
         </select>
         <select aria-label="Sort" value={sort} onChange={(e) => setSort(e.target.value)} className="border rounded px-2 py-1 text-sm bg-white">
           <option value="popular">Popular</option>
-          <option value="low">Price: kam se zyada</option>
-          <option value="high">Price: zyada se kam</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
         </select>
       </div>
       <div className="flex gap-2 mb-3 overflow-x-auto">
@@ -100,7 +100,7 @@ const Catalog = () => {
           <button key={t} onClick={() => setType(t)} className={`shrink-0 whitespace-nowrap text-sm border rounded-full px-3 py-1 ${t === type ? 'bg-primary-blue text-white' : 'bg-white'}`}>{t}</button>
         ))}
       </div>
-      <button onClick={() => setMore(!more)} className="sm:hidden border rounded px-3 py-1 mb-2 text-sm bg-white">{more ? 'Filter band karein' : 'Aur filter'}</button>
+      <button onClick={() => setMore(!more)} className="sm:hidden border rounded px-3 py-1 mb-2 text-sm bg-white">{more ? 'Hide filters' : 'More filters'}</button>
       <div className={`${more ? 'flex' : 'hidden'} sm:flex flex-wrap items-center gap-2 mb-3 text-sm`}>
         <input type="number" min="0" value={min} onChange={(e) => setMin(e.target.value)} placeholder="Min ₹" aria-label="Min price" className="border rounded px-2 py-1 w-24" />
         <input type="number" min="0" value={max} onChange={(e) => setMax(e.target.value)} placeholder="Max ₹" aria-label="Max price" className="border rounded px-2 py-1 w-24" />
@@ -108,32 +108,32 @@ const Catalog = () => {
         <span className="ml-auto flex gap-1">
           <button onClick={() => setRow(false)} className={`border rounded px-3 py-1 ${!row ? 'bg-primary-blue text-white' : 'bg-white'}`}>Grid</button>
           <button onClick={() => setRow(true)} className={`border rounded px-3 py-1 ${row ? 'bg-primary-blue text-white' : 'bg-white'}`}>List</button>
-          <select aria-label="Kitne dikhen" value={per} onChange={(e) => setPer(Number(e.target.value))} className="border rounded px-2 py-1 bg-white">
-            {[24, 48, 96].map((n) => <option key={n} value={n}>{n} dikhayein</option>)}
+          <select aria-label="Items per page" value={per} onChange={(e) => setPer(Number(e.target.value))} className="border rounded px-2 py-1 bg-white">
+            {[24, 48, 96].map((n) => <option key={n} value={n}>Show {n}</option>)}
           </select>
         </span>
       </div>
       {compared.length > 0 && (
         <div className="bg-white border rounded-lg p-3 mb-3 overflow-x-auto">
-          <div className="flex justify-between mb-2"><b className="text-sm">Compare ({compared.length}/3)</b><button onClick={() => setPicks([])} className="text-xs text-primary-blue">Hatayein</button></div>
+          <div className="flex justify-between mb-2"><b className="text-sm">Compare ({compared.length}/3)</b><button onClick={() => setPicks([])} className="text-xs text-primary-blue">Clear</button></div>
           <table className="w-full text-sm text-left">
             <tbody>
               <tr><th className="pr-3">Model</th>{compared.map((m) => <td key={idOf(m)} className="pr-3">{m.b} {m.n}</td>)}</tr>
               <tr><th className="pr-3">Type</th>{compared.map((m) => <td key={idOf(m)} className="pr-3">{typeOf(m)}</td>)}</tr>
-              <tr><th className="pr-3">Price se</th>{compared.map((m) => <td key={idOf(m)} className="pr-3 font-bold">{rupees(lowest(m))}</td>)}</tr>
+              <tr><th className="pr-3">Price from</th>{compared.map((m) => <td key={idOf(m)} className="pr-3 font-bold">{rupees(lowest(m))}</td>)}</tr>
               <tr><th className="pr-3">Colours</th>{compared.map((m) => <td key={idOf(m)} className="pr-3">{m.v.map((v) => v[0]).join(', ')}</td>)}</tr>
             </tbody>
           </table>
         </div>
       )}
-      {list.length === 0 && <p className="py-10 text-center text-gray-500">Koi mobile nahi mila.</p>}
+      {list.length === 0 && <p className="py-10 text-center text-gray-500">No mobiles found.</p>}
       <div className={row ? 'flex flex-col gap-2' : 'grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2'}>
         {list.slice(0, limit).map((m) => <Card key={`${m.b}-${m.n}-${m.k}-${m.r}`} m={m} picked={picks.includes(idOf(m))} onPick={pick} liked={likes.includes(idOf(m))} onLike={like} row={row} />)}
       </div>
       {limit < list.length && (
-        <button onClick={() => setLimit(limit + per)} className="block mx-auto mt-4 bg-primary-blue text-white px-6 py-2 rounded-sm">Aur dekhen</button>
+        <button onClick={() => setLimit(limit + per)} className="block mx-auto mt-4 bg-primary-blue text-white px-6 py-2 rounded-sm">Load more</button>
       )}
-      <p className="text-xs text-gray-500 mt-4 text-center">Kuch tasveerein sirf illustration hain. Price aur stock badal sakte hain, kharidne se pehle dukaan par confirm karein.</p>
+      <p className="text-xs text-gray-500 mt-4 text-center">Some images are illustrations only. Prices and stock may change; please confirm at the store before buying.</p>
     </section>
   );
 };

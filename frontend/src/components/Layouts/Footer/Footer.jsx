@@ -8,7 +8,7 @@ const Footer = () => {
       <p className="font-medium text-base">Vinit Mobile</p>
       <nav className="flex flex-wrap justify-center gap-4 mt-3">
         {['Smartphones', 'Keypad Phones', 'Refurbished'].map((c) => <Link key={c} to={`/products?category=${c}`}>{c}</Link>)}
-        <Link to="/products">Sabhi mobiles</Link>
+        <Link to="/products">All mobiles</Link>
       </nav>
       <p className="mt-2">&copy; {new Date().getFullYear()} Vinit Mobile</p>
     </footer>
