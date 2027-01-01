@@ -18,7 +18,7 @@ const Header = () => {
       <div className="w-full sm:w-9/12 px-1 sm:px-4 m-auto flex justify-between items-center relative">
 
         {/* <!-- logo & search container --> */}
-        <div className="flex items-center flex-1">
+        <div className="flex items-center flex-1 min-w-0">
           <Link className="mr-1 sm:mr-4 text-white text-lg font-bold whitespace-nowrap" to="/">Vinit Mobile</Link>
 
           <Searchbar />
@@ -26,7 +26,7 @@ const Header = () => {
         {/* <!-- logo & search container --> */}
 
         <div className="flex items-center gap-2 sm:gap-6 ml-2 relative">
-          <Link to="/products" className="text-white font-medium whitespace-nowrap">Sabhi Mobiles</Link>
+          <Link to="/products" className="hidden sm:block text-white font-medium whitespace-nowrap">Sabhi Mobiles</Link>
           {isAuthenticated ? (
             <button type="button" className="flex items-center gap-1 text-white font-medium" onClick={() => setOpen(!open)}>
               {user.name && user.name.split(" ", 1)}

@@ -17,8 +17,8 @@ const Searchbar = () => {
     }
 
     return (
-        <form onSubmit={handleSubmit} className="w-full sm:w-9/12 px-1 sm:px-4 py-1.5 flex justify-between items-center shadow-md bg-white rounded-sm overflow-hidden">
-            <input value={keyword} onChange={(e) => setKeyword(e.target.value)} className="text-sm flex-1 outline-none border-none placeholder-gray-500" type="text" placeholder="Mobile, brand ya accessory khojen" />
+        <form onSubmit={handleSubmit} className="w-full min-w-0 sm:w-9/12 px-1 sm:px-4 py-1.5 flex justify-between items-center shadow-md bg-white rounded-sm overflow-hidden">
+            <input value={keyword} onChange={(e) => setKeyword(e.target.value)} className="text-sm flex-1 min-w-0 outline-none border-none placeholder-gray-500" type="text" placeholder="Mobile khojen" />
             <button type="submit" className="text-primary-blue"><SearchIcon /></button>
         </form>
     );

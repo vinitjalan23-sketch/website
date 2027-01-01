@@ -19,7 +19,7 @@ const Banner = () => (
       <p className="mt-3 text-lg">Aapki mobile shop: naye smartphones aur keypad phones</p>
       <Link to="/products" className="mt-5 bg-white text-primary-blue font-medium px-6 py-2 rounded-sm">Mobiles dekhen</Link>
     </div>
-    <img className="h-48 sm:h-72" src={heroPhones} alt="Smartphones" />
+    <img className="hidden sm:block sm:h-72" src={heroPhones} alt="Smartphones" />
   </section>
 );
 

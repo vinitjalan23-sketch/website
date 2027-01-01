@@ -50,6 +50,7 @@ const Catalog = () => {
   const [max, setMax] = useState('');
   const [likes, setLikes] = useState(saved);
   const [onlyLikes, setOnlyLikes] = useState(false);
+  const [more, setMore] = useState(false);
   const like = (id) => setLikes((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
   useEffect(() => { try { localStorage.setItem('vm-wishlist', JSON.stringify(likes)); } catch (e) { /* private mode */ } }, [likes]);
   const [range, setRange] = useState('All');
@@ -94,12 +95,13 @@ const Catalog = () => {
           <option value="high">Price: zyada se kam</option>
         </select>
       </div>
-      <div className="flex flex-wrap gap-2 mb-3">
+      <div className="flex gap-2 mb-3 overflow-x-auto">
         {types.map((t) => (
-          <button key={t} onClick={() => setType(t)} className={`text-sm border rounded-full px-3 py-1 ${t === type ? 'bg-primary-blue text-white' : 'bg-white'}`}>{t}</button>
+          <button key={t} onClick={() => setType(t)} className={`shrink-0 whitespace-nowrap text-sm border rounded-full px-3 py-1 ${t === type ? 'bg-primary-blue text-white' : 'bg-white'}`}>{t}</button>
         ))}
       </div>
-      <div className="flex flex-wrap items-center gap-2 mb-3 text-sm">
+      <button onClick={() => setMore(!more)} className="sm:hidden border rounded px-3 py-1 mb-2 text-sm bg-white">{more ? 'Filter band karein' : 'Aur filter'}</button>
+      <div className={`${more ? 'flex' : 'hidden'} sm:flex flex-wrap items-center gap-2 mb-3 text-sm`}>
         <input type="number" min="0" value={min} onChange={(e) => setMin(e.target.value)} placeholder="Min ₹" aria-label="Min price" className="border rounded px-2 py-1 w-24" />
         <input type="number" min="0" value={max} onChange={(e) => setMax(e.target.value)} placeholder="Max ₹" aria-label="Max price" className="border rounded px-2 py-1 w-24" />
         <button onClick={() => setOnlyLikes(!onlyLikes)} className={`border rounded px-3 py-1 ${onlyLikes ? 'bg-primary-blue text-white' : 'bg-white'}`}>♥ Wishlist ({likes.length})</button>
