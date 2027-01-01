@@ -3,7 +3,7 @@ import Footer from './components/Layouts/Footer/Footer';
 import Header from './components/Layouts/Header/Header';
 import Login from './components/User/Login';
 import Register from './components/User/Register';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { loadUser } from './actions/userAction';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
@@ -21,9 +21,6 @@ import Checkout from './components/Catalog/Checkout';
 import Orders from './components/Catalog/Orders';
 import VmOrders from './components/Admin/VmOrders';
 import CartPage from './components/Catalog/CartPage';
-import Shipping from './components/Cart/Shipping';
-import OrderConfirm from './components/Cart/OrderConfirm';
-import Payment from './components/Cart/Payment';
 import OrderStatus from './components/Cart/OrderStatus';
 import OrderSuccess from './components/Cart/OrderSuccess';
 import OrderDetails from './components/Order/OrderDetails';
@@ -96,27 +93,7 @@ function App() {
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
 
         {/* order process */}
-        <Route path="/shipping" element={
-          <ProtectedRoute>
-            <Shipping />
-          </ProtectedRoute>
-        } ></Route>
-
-        <Route path="/order/confirm" element={
-          <ProtectedRoute>
-            <OrderConfirm />
-          </ProtectedRoute>
-        } ></Route>
-
-        <Route path="/process/payment" element={
-          <ProtectedRoute>
-            {/* // stripeApiKey && ( */}
-            {/* // <Elements stripe={loadStripe(stripeApiKey)}> */}
-            <Payment />
-            {/* // </Elements> */}
-            {/* ) */}
-          </ProtectedRoute>
-        } ></Route>
+        {["/shipping", "/order/confirm", "/process/payment"].map((p) => <Route key={p} path={p} element={<Navigate to="/checkout" replace />} />)}
 
         <Route path="/orders/success" element={<OrderSuccess success={true} />} />
         <Route path="/orders/failed" element={<OrderSuccess success={false} />} />

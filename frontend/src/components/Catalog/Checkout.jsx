@@ -59,8 +59,13 @@ const Checkout = () => {
             <label className="text-sm">Note (optional)
               <textarea maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} className="block w-full border rounded px-3 py-2 mt-1" />
             </label>
+            <fieldset className="border rounded p-3 text-sm">
+              <legend className="px-1 font-medium">Payment</legend>
+              <label className="flex items-center gap-2"><input type="radio" name="payment" defaultChecked /> Pay at store</label>
+              <label className="flex items-center gap-2 mt-2 text-gray-400"><input type="radio" name="payment" disabled /> Online payment (not available yet)</label>
+            </fieldset>
             {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
-            <p className="text-xs text-gray-500">Pick up and pay at the store. Please wait for the store to confirm price and stock.</p>
+            <p className="text-xs text-gray-500">Pick up your mobile at the store. Please wait for the store to confirm price and stock.</p>
             <button disabled={busy} className="bg-primary-orange text-white rounded-sm py-3 font-medium">{busy ? 'Placing order...' : 'Place Order'}</button>
           </form>
         )}

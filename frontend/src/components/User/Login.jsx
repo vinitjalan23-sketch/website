@@ -43,6 +43,7 @@ const Login = () => {
             {loading && <BackdropLoader />}
             <main className="w-full mt-12 sm:pt-20 sm:mt-0">
 
+                {redirect === "checkout" && <p className="text-center bg-yellow-100 text-yellow-800 text-sm p-3 pt-6 sm:pt-3">Log in or create an account to place your order. Your cart is saved.</p>}
                 {/* <!-- row --> */}
                 <div className="flex sm:w-4/6 sm:mt-4 m-auto mb-7 bg-white shadow-lg">
                     {/* <!-- sidebar column  --> */}

@@ -10,6 +10,7 @@ const ProtectedRoute = ({ children, isAdmin }) => {
 
     return (
         <>
+            {loading !== false && <main className="pt-28 pb-16 text-center text-gray-500">Loading, please wait...</main>}
             {loading === false && (
                 isAuthenticated === false ? <Navigate to={login} /> : isAdmin ? user.role !== "admin" ? <Navigate to="/login" /> : children : children
             )}
