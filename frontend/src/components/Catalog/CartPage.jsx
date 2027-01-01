@@ -45,7 +45,8 @@ const CartPage = () => {
             ))}
             <div className="bg-white border rounded-lg p-4 mt-3">
               <div className="flex justify-between text-lg font-bold"><span>Total</span><span>{rupees(total)}</span></div>
-              <p className="text-xs text-gray-500 mt-2">Online payment is not available. Prices and stock may change; please confirm at the store before buying.</p>
+              <p className="text-xs text-gray-500 mt-2">Pay at the store; online payment is not available. Prices and stock may change; please confirm at the store before buying.</p>
+              <Link to="/checkout" className="block text-center bg-primary-orange text-white font-medium rounded-sm py-3 mt-3">Place Order</Link>
               {SHOP_WHATSAPP && <a href={`https://wa.me/${SHOP_WHATSAPP}?text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer" className="block text-center bg-primary-blue text-white rounded-sm py-3 mt-3">Order on WhatsApp</a>}
             </div>
           </>

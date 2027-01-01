@@ -89,6 +89,7 @@ const Sidebar = ({ activeTab, setToggleSidebar }) => {
             <div className="flex flex-col w-full gap-0 my-8">
                 {navMenu.map((item, index) => {
                     const { icon, label, ref } = item;
+                    if (['Products', 'Add Product', 'Reviews'].includes(label)) return null;
                     return (
                         <>
                             {label === "Logout" ? (

@@ -17,17 +17,17 @@ import Home from './components/Home/Home';
 import ProductDetails from './components/ProductDetails/ProductDetails';
 import Catalog from './components/Catalog/Catalog';
 import MobilePage from './components/Catalog/MobilePage';
+import Checkout from './components/Catalog/Checkout';
+import Orders from './components/Catalog/Orders';
+import VmOrders from './components/Admin/VmOrders';
 import CartPage from './components/Catalog/CartPage';
 import Shipping from './components/Cart/Shipping';
 import OrderConfirm from './components/Cart/OrderConfirm';
 import Payment from './components/Cart/Payment';
 import OrderStatus from './components/Cart/OrderStatus';
 import OrderSuccess from './components/Cart/OrderSuccess';
-import MyOrders from './components/Order/MyOrders';
 import OrderDetails from './components/Order/OrderDetails';
 import Dashboard from './components/Admin/Dashboard';
-import MainData from './components/Admin/MainData';
-import OrderTable from './components/Admin/OrderTable';
 import UpdateOrder from './components/Admin/UpdateOrder';
 import ProductTable from './components/Admin/ProductTable';
 import NewProduct from './components/Admin/NewProduct';
@@ -93,6 +93,7 @@ function App() {
         <Route path="/products/:keyword" element={<main className="pt-16"><Catalog /></main>} />
 
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
 
         {/* order process */}
         <Route path="/shipping" element={
@@ -129,7 +130,7 @@ function App() {
 
         <Route path="/orders" element={
           <ProtectedRoute>
-            <MyOrders />
+            <Orders />
           </ProtectedRoute>
         }></Route>
 
@@ -170,7 +171,7 @@ function App() {
         <Route path="/admin/dashboard" element={
           <ProtectedRoute isAdmin={true}>
             <Dashboard activeTab={0}>
-              <MainData />
+              <VmOrders summary />
             </Dashboard>
           </ProtectedRoute>
         } ></Route>
@@ -178,7 +179,7 @@ function App() {
         <Route path="/admin/orders" element={
           <ProtectedRoute isAdmin={true}>
             <Dashboard activeTab={1}>
-              <OrderTable />
+              <VmOrders />
             </Dashboard>
           </ProtectedRoute>
         } ></Route>
