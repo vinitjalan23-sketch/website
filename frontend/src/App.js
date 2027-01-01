@@ -1,4 +1,5 @@
 import WebFont from 'webfontloader';
+import BottomNav from './components/Layouts/BottomNav';
 import Footer from './components/Layouts/Footer/Footer';
 import Header from './components/Layouts/Header/Header';
 import Login from './components/User/Login';
@@ -86,8 +87,8 @@ function App() {
 
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/mobile/:id" element={<MobilePage />} />
-        <Route path="/products" element={<main className="pt-16"><Catalog /></main>} />
-        <Route path="/products/:keyword" element={<main className="pt-16"><Catalog /></main>} />
+        <Route path="/products" element={<main className="pt-16 px-2"><Catalog /></main>} />
+        <Route path="/products/:keyword" element={<main className="pt-16 px-2"><Catalog /></main>} />
 
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
@@ -221,6 +222,7 @@ function App() {
 
       </Routes>
       <Footer />
+      <BottomNav />
     </>
   );
 }

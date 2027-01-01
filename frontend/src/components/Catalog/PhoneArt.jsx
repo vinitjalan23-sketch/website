@@ -11,7 +11,7 @@ const shades = [
   [/brown|bronze|copper/i, '#92684a'],
 ];
 
-const shade = (color) => (shades.find(([re]) => re.test(color)) || [null, '#0f766e'])[1];
+export const shade = (color) => (shades.find(([re]) => re.test(color)) || [null, '#0f766e'])[1];
 
 const PhoneArt = ({ color, keypad, className }) => (
   <svg viewBox="0 0 100 160" className={className} role="img" aria-label={`Phone illustration, ${color}`}>
