@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
 
 const catNav = [
-  ["Smartphones", "📱"], ["Keypad Phones", "📞"], ["Tablets", "💻"],
-  ["Smart Watches", "⌚"], ["Audio", "🎧"], ["Accessories", "🔌"],
+  ["Smartphones", "📱"], ["Keypad Phones", "📞"], ["Refurbished", "♻️"],
 ];
 
 const Categories = () => (
