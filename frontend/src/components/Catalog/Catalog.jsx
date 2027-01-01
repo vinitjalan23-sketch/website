@@ -45,6 +45,8 @@ const Catalog = () => {
   const compared = picks.map((id) => mobiles.find((m) => idOf(m) === id));
 
   const category = params.get('category');
+  const wanted = params.get('brand');
+  useEffect(() => { setBrand(brands.includes(wanted) ? wanted : 'All'); }, [wanted]);
   useEffect(() => { setType(types.includes(category) ? category : 'All'); }, [category]);
   useEffect(() => { setLimit(24); }, [type, brand, sort, keyword, range]);
 

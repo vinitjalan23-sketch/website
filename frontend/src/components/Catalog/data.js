@@ -6,7 +6,17 @@ export const SHOP_WHATSAPP = '';
 
 const clean = (s) => s.toLowerCase().replace(/[^a-z0-9+]/g, '');
 export const idOf = (m) => `${clean(`${m.b}${m.n}`)}-${m.k}${m.r}`;
-export const photoOf = (m) => photos[clean(`${m.b} ${m.n}`)];
+export const photosOf = (m, colour = '') => {
+  const p = photos[clean(`${m.b} ${m.n}`)];
+  if (!p) return [];
+  return p[clean(colour)] || p[''] || Object.values(p)[0];
+};
+export const photoUrl = (f) => `/phones/${encodeURIComponent(f)}`;
+
+// "GALAXY A06 4+64GB" -> model "GALAXY A06", storage "4+64GB"
+const storage = /\s*\b(\d+\s*\+\s*\d+\s*(GB|TB)?)\b/i;
+export const storageOf = (m) => (m.n.match(storage) || [])[1];
+const baseOf = (m) => `${m.b} ${m.n.replace(storage, '')} ${m.k}${m.r}`.toLowerCase();
 export const typeOf = (m) => (m.r === 1 ? 'Refurbished' : m.k === 1 ? 'Keypad Phone' : 'Smartphone');
 export const rupees = (n) => `₹${n.toLocaleString('en-IN')}`;
 export const lowest = (m) => Math.min(...m.v.map((v) => v[1]));
@@ -18,4 +28,5 @@ mobiles.forEach((m) => {
 });
 const list = [...byKey.values()];
 export const byId = (id) => byKey.get(id);
+export const variantsOf = (m) => (storageOf(m) ? list.filter((x) => storageOf(x) && baseOf(x) === baseOf(m)) : []);
 export default list;
